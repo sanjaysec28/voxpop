@@ -1,0 +1,86 @@
+/* Dedicated VOXPOP Splash Screen Styles */
+
+.vp-splash-root {
+  position: relative;
+  min-height: 100dvh;
+  height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--vp-color-warm-cream);
+  background-image: radial-gradient(
+    ellipse 78% 72% at 50% 47%,
+    #fdf8f3 0%,
+    #faf0e7 58%,
+    #f7e4d3 100%
+  );
+  color: var(--vp-color-charcoal);
+}
+
+.vp-splash-tile {
+  background: linear-gradient(145deg, rgba(255, 251, 247, 0.88) 0%, rgba(252, 237, 224, 0.74) 100%);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 10px 26px -8px rgba(232, 114, 54, 0.16),
+    inset 0 1px 2px rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(4px);
+}
+
+.vp-splash-ambient-drift {
+  animation: vp-ambient-drift 16s ease-in-out infinite;
+  will-change: transform;
+}
+
+.vp-splash-ambient-drift-reverse {
+  animation: vp-ambient-drift-reverse 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+.vp-splash-ring-pulse {
+  animation: vp-ring-breathe 9s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes vp-ambient-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(8px, -6px, 0) scale(1.015);
+  }
+}
+
+@keyframes vp-ambient-drift-reverse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-10px, 5px, 0) scale(1.012);
+  }
+}
+
+@keyframes vp-ring-breathe {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vp-splash-ambient-drift,
+  .vp-splash-ambient-drift-reverse,
+  .vp-splash-ring-pulse {
+    animation: none !important;
+    transform: none !important;
+  }
+}

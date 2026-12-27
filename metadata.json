@@ -1,0 +1,6 @@
+{
+  "name": "VOXPOP",
+  "description": "VOXPOP — Every Voice. Every Vote. In Real Time. A modern real-time polling platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

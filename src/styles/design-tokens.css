@@ -1,0 +1,81 @@
+/* VOXPOP Unified Global Design System Tokens (Bright Warm Theme Only) */
+
+:root {
+  /* Official Brand Colors */
+  --vp-color-primary: #F15A24;
+  --vp-color-primary-hover: #DF4B16;
+  --vp-color-highlight: #FF6A1A;
+  --vp-color-warm-ivory: #FAF0E7;
+  --vp-color-warm-cream: #FAF0E7;
+  --vp-color-secondary-cream: #FAF7F2;
+  --vp-color-soft-peach: #FFE1D2;
+  --vp-color-light-orange-surface: #FFF0E7;
+  --vp-color-dot-peach: #FFD3B9;
+  --vp-color-white: #FFFFFF;
+
+  /* Official Typography & Border Colors */
+  --vp-color-text-primary: #171717;
+  --vp-color-charcoal: #171717;
+  --vp-color-text-secondary: #5F5A56;
+  --vp-color-tagline: #393939;
+  --vp-color-muted: #9CA3AF;
+  --vp-color-border: #EDE3DC;
+
+  /* Semantic Surface Tokens */
+  --vp-surface-canvas: var(--vp-color-warm-ivory);
+  --vp-surface-secondary: var(--vp-color-secondary-cream);
+  --vp-surface-card: var(--vp-color-white);
+  --vp-surface-elevated: var(--vp-color-white);
+  --vp-surface-accent: var(--vp-color-light-orange-surface);
+
+  /* Typography */
+  --vp-font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --vp-font-weight-regular: 400;
+  --vp-font-weight-medium: 500;
+  --vp-font-weight-semibold: 600;
+  --vp-font-weight-bold: 700;
+  --vp-font-weight-extrabold: 800;
+
+  /* Type Scale */
+  --vp-text-xs: 0.75rem;
+  --vp-text-sm: 0.875rem;
+  --vp-text-base: 1rem;
+  --vp-text-lg: 1.125rem;
+  --vp-text-xl: 1.25rem;
+  --vp-text-2xl: 1.5rem;
+  --vp-text-3xl: 1.875rem;
+  --vp-text-4xl: 2.25rem;
+  --vp-text-display: clamp(2.5rem, 4.5vw, 3.75rem);
+
+  /* Spacing Scale */
+  --vp-space-1: 0.25rem;
+  --vp-space-2: 0.5rem;
+  --vp-space-3: 0.75rem;
+  --vp-space-4: 1rem;
+  --vp-space-5: 1.25rem;
+  --vp-space-6: 1.5rem;
+  --vp-space-8: 2rem;
+  --vp-space-10: 2.5rem;
+  --vp-space-12: 3rem;
+  --vp-space-16: 4rem;
+
+  /* Border Radius */
+  --vp-radius-sm: 0.5rem;
+  --vp-radius-md: 0.75rem;
+  --vp-radius-lg: 1rem;
+  --vp-radius-xl: 1.25rem;
+  --vp-radius-2xl: 1.5rem;
+  --vp-radius-full: 9999px;
+
+  /* Diffused Shadows */
+  --vp-shadow-xs: 0 1px 2px 0 rgba(23, 23, 23, 0.04);
+  --vp-shadow-sm: 0 4px 16px -4px rgba(241, 90, 36, 0.1), 0 2px 6px -2px rgba(23, 23, 23, 0.04);
+  --vp-shadow-md: 0 12px 32px -8px rgba(241, 90, 36, 0.14), 0 4px 12px -4px rgba(23, 23, 23, 0.05);
+  --vp-shadow-orange: 0 14px 32px -6px rgba(241, 90, 36, 0.3), 0 4px 12px -2px rgba(255, 106, 26, 0.16);
+
+  /* Transitions */
+  --vp-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --vp-duration-fast: 150ms;
+  --vp-duration-base: 220ms;
+  --vp-duration-slow: 450ms;
+}

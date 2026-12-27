@@ -1,0 +1,19 @@
+@import "tailwindcss";
+@import "./styles/design-tokens.css";
+@import "./styles/globals.css";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-vox-orange: #F15A24;
+  --color-vox-highlight: #FF6A1A;
+  --color-vox-ivory: #FAF0E7;
+  --color-vox-cream: #FAF7F2;
+  --color-vox-peach: #FFE1D2;
+  --color-vox-orange-surface: #FFF0E7;
+  --color-vox-dot-peach: #FFD3B9;
+  --color-vox-text: #171717;
+  --color-vox-text-secondary: #5F5A56;
+  --color-vox-muted: #9CA3AF;
+  --color-vox-border: #EDE3DC;
+  --color-vox-white: #FFFFFF;
+}

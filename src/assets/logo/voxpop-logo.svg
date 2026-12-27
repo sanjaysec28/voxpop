@@ -1,0 +1,40 @@
+<svg width="320" height="210" viewBox="0 0 320 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="vp-logo-bubble-fill" x1="104" y1="16" x2="192" y2="126" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF8C2A" />
+      <stop offset="45%" stop-color="#FF6818" />
+      <stop offset="100%" stop-color="#E64A12" />
+    </linearGradient>
+    <filter id="vp-logo-shadow" x="84" y="10" width="128" height="128" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#E8531B" flood-opacity="0.24" />
+    </filter>
+  </defs>
+
+  <g filter="url(#vp-logo-shadow)">
+    <path
+      d="M116 22C133 17.5 165 17.5 181 22.5C192 26 197 36 197 50V80C197 94 191 104 179 107.5C163 112 139 112 124 109L106.5 120.5C104 122 101.5 120 102.3 117L105.5 103.5C99.5 97.5 97 89 97 79V50C97 36 103 25.5 116 22Z"
+      fill="url(#vp-logo-bubble-fill)"
+    />
+  </g>
+
+  <rect x="117" y="55" width="9" height="23" rx="4.5" fill="#FFFFFF" />
+  <rect x="132.5" y="42" width="9" height="44" rx="4.5" fill="#FFFFFF" />
+  <rect x="148" y="34" width="9" height="58" rx="4.5" fill="#FFFFFF" />
+  <rect x="163.5" y="49" width="9" height="28" rx="4.5" fill="#FFFFFF" />
+
+  <rect x="196" y="7" width="6.5" height="17" rx="3.25" transform="rotate(28 196 7)" fill="#FF6B1A" />
+  <rect x="211" y="17" width="6.5" height="22" rx="3.25" transform="rotate(52 211 17)" fill="#F15A24" />
+  <rect x="202" y="33" width="20" height="6.5" rx="3.25" transform="rotate(8 202 33)" fill="#F15A24" />
+
+  <text
+    x="160"
+    y="184"
+    text-anchor="middle"
+    font-family="'Plus Jakarta Sans', sans-serif"
+    font-weight="800"
+    font-size="48"
+    letter-spacing="-1.5"
+  >
+    <tspan fill="#171717">VOX</tspan><tspan fill="#F15A24">POP</tspan>
+  </text>
+</svg>

@@ -1,0 +1,41 @@
+<svg width="160" height="148" viewBox="0 0 160 148" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="vp-bubble-fill" x1="24" y1="22" x2="112" y2="132" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF8C2A" />
+      <stop offset="45%" stop-color="#FF6818" />
+      <stop offset="100%" stop-color="#E64A12" />
+    </linearGradient>
+    <linearGradient id="vp-bubble-rim" x1="30" y1="24" x2="96" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFB15E" stop-opacity="0.7" />
+      <stop offset="55%" stop-color="#FF8A2B" stop-opacity="0.1" />
+      <stop offset="100%" stop-color="#D93F0B" stop-opacity="0.35" />
+    </linearGradient>
+    <filter id="vp-bubble-shadow" x="4" y="16" width="128" height="128" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="10" stdDeviation="8" flood-color="#E8531B" flood-opacity="0.24" />
+    </filter>
+  </defs>
+
+  <!-- Orange speech bubble with organic rounded silhouette and lower-left tail -->
+  <g filter="url(#vp-bubble-shadow)">
+    <path
+      d="M36 28C53 23.5 85 23.5 101 28.5C112 32 117 42 117 56V86C117 100 111 110 99 113.5C83 118 59 118 44 115L26.5 126.5C24 128 21.5 126 22.3 123L25.5 109.5C19.5 103.5 17 95 17 85V56C17 42 23 31.5 36 28Z"
+      fill="url(#vp-bubble-fill)"
+    />
+    <path
+      d="M36.8 29.5C53.2 25.1 84.5 25.1 100.2 30C110.2 33.2 115.2 42.4 115.2 56V86C115.2 99 109.6 108.4 98.4 111.8C82.8 116.2 59.2 116.2 44.2 113.2L27.5 124.2L30.4 111.5L29.1 110.2C23.5 104.5 18.8 96 18.8 85V56C18.8 43 24.4 33 36.8 29.5Z"
+      stroke="url(#vp-bubble-rim)"
+      stroke-width="2"
+    />
+  </g>
+
+  <!-- 4 vertical rounded white waveform bars -->
+  <rect x="37" y="61" width="9" height="23" rx="4.5" fill="#FFFFFF" />
+  <rect x="52.5" y="48" width="9" height="44" rx="4.5" fill="#FFFFFF" />
+  <rect x="68" y="40" width="9" height="58" rx="4.5" fill="#FFFFFF" />
+  <rect x="83.5" y="55" width="9" height="28" rx="4.5" fill="#FFFFFF" />
+
+  <!-- Three small orange sound rays near upper-right -->
+  <rect x="116" y="13" width="6.5" height="17" rx="3.25" transform="rotate(28 116 13)" fill="#FF6B1A" />
+  <rect x="131" y="23" width="6.5" height="22" rx="3.25" transform="rotate(52 131 23)" fill="#F15A24" />
+  <rect x="122" y="39" width="20" height="6.5" rx="3.25" transform="rotate(8 122 39)" fill="#F15A24" />
+</svg>
