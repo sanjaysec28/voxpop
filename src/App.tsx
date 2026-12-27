@@ -4,10 +4,13 @@ import { SplashScreen } from './pages/SplashScreen/SplashScreen';
 import { LandingPage } from './pages/Landing/LandingPage';
 import { DashboardPage } from './pages/Dashboard/DashboardPage';
 import {
+  resolveDashboardInitialNav,
   resolveInitialAppRoute,
+  resolvePublicPollSlugFromLocation,
   shouldAutostartFromSearch,
   type AppRoute,
 } from './utils/landingNavigation';
+import type { DashboardNavId } from './types/dashboard';
 
 const INITIAL_SPLASH_DURATION_MS = 1650;
 
@@ -16,6 +19,18 @@ export default function App() {
     typeof window !== 'undefined'
       ? resolveInitialAppRoute(window.location.pathname, window.location.search)
       : 'landing',
+  );
+
+  const [dashboardNav, setDashboardNav] = useState<DashboardNavId>(() =>
+    typeof window !== 'undefined'
+      ? resolveDashboardInitialNav(window.location.pathname, window.location.search)
+      : 'dashboard',
+  );
+
+  const [initialPublicPollSlug, setInitialPublicPollSlug] = useState<string | null>(() =>
+    typeof window !== 'undefined'
+      ? resolvePublicPollSlugFromLocation(window.location.pathname, window.location.search)
+      : null,
   );
 
   const [splashComplete, setSplashComplete] = useState<boolean>(() => {
@@ -31,6 +46,17 @@ export default function App() {
         window.location.search,
       );
       setAppRoute(nextRoute);
+      if (nextRoute === 'dashboard') {
+        setDashboardNav(
+          resolveDashboardInitialNav(window.location.pathname, window.location.search),
+        );
+        setInitialPublicPollSlug(
+          resolvePublicPollSlugFromLocation(
+            window.location.pathname,
+            window.location.search,
+          ),
+        );
+      }
       setSplashComplete(true);
     };
     window.addEventListener('popstate', handlePopState);
@@ -45,10 +71,29 @@ export default function App() {
     setAppRoute(nextRoute);
     setSplashComplete(true);
     const targetPath = nextRoute === 'dashboard' ? '/dashboard' : '/';
+    if (nextRoute === 'dashboard') {
+      setDashboardNav('dashboard');
+      setInitialPublicPollSlug(null);
+    }
     if (window.location.pathname !== targetPath || window.location.search) {
       window.history.pushState({ route: nextRoute }, '', targetPath);
     }
     window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
+
+  const handleDashboardNavChange = useCallback((nav: DashboardNavId) => {
+    setDashboardNav(nav);
+    const routeMap: Partial<Record<DashboardNavId, string>> = {
+      dashboard: '/dashboard',
+      'my-polls': '/my-polls',
+      'create-poll': '/create-poll',
+      analytics: '/analytics',
+      'explore-polls': '/explore-polls',
+    };
+    const nextPath = routeMap[nav];
+    if (nextPath && window.location.pathname !== nextPath) {
+      window.history.pushState({ route: 'dashboard', nav }, '', nextPath);
+    }
   }, []);
 
   const activeDataView = !splashComplete ? 'splash' : appRoute;
@@ -67,6 +112,9 @@ export default function App() {
           ) : appRoute === 'dashboard' ? (
             <DashboardPage
               key="voxpop-dashboard"
+              initialNav={dashboardNav}
+              initialPublicPollSlug={initialPublicPollSlug}
+              onNavChange={handleDashboardNavChange}
               onNavigateLanding={() => navigateToRoute('landing')}
             />
           ) : (

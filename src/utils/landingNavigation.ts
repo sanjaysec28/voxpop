@@ -23,16 +23,105 @@ export function shouldAutostartFromSearch(search: string): boolean {
 
 export function resolveInitialAppRoute(pathname: string, search: string): AppRoute {
   const normalizedPath = pathname.trim().toLowerCase();
-  if (normalizedPath === '/dashboard' || normalizedPath.startsWith('/dashboard/')) {
+  if (
+    normalizedPath === '/dashboard' ||
+    normalizedPath.startsWith('/dashboard/') ||
+    normalizedPath === '/my-polls' ||
+    normalizedPath.startsWith('/my-polls/') ||
+    normalizedPath === '/create-poll' ||
+    normalizedPath.startsWith('/create-poll/') ||
+    normalizedPath === '/analytics' ||
+    normalizedPath.startsWith('/analytics/') ||
+    normalizedPath === '/explore' ||
+    normalizedPath.startsWith('/explore/') ||
+    normalizedPath === '/explore-polls' ||
+    normalizedPath.startsWith('/explore-polls/') ||
+    normalizedPath.startsWith('/poll/') ||
+    normalizedPath.startsWith('/p/')
+  ) {
     return 'dashboard';
   }
   if (search) {
     const params = new URLSearchParams(search);
-    if (params.get('view') === 'dashboard') {
+    const view = params.get('view');
+    if (
+      view === 'dashboard' ||
+      view === 'my-polls' ||
+      view === 'create-poll' ||
+      view === 'analytics' ||
+      view === 'explore-polls'
+    ) {
       return 'dashboard';
     }
   }
   return 'landing';
+}
+
+export function resolveDashboardInitialNav(
+  pathname: string,
+  search: string,
+): 'dashboard' | 'my-polls' | 'create-poll' | 'analytics' | 'explore-polls' {
+  const normalizedPath = pathname.trim().toLowerCase();
+  if (normalizedPath === '/my-polls' || normalizedPath.startsWith('/my-polls/')) {
+    return 'my-polls';
+  }
+  if (
+    normalizedPath === '/create-poll' ||
+    normalizedPath.startsWith('/create-poll/')
+  ) {
+    return 'create-poll';
+  }
+  if (
+    normalizedPath === '/analytics' ||
+    normalizedPath.startsWith('/analytics/')
+  ) {
+    return 'analytics';
+  }
+  if (
+    normalizedPath === '/explore' ||
+    normalizedPath.startsWith('/explore/') ||
+    normalizedPath === '/explore-polls' ||
+    normalizedPath.startsWith('/explore-polls/') ||
+    normalizedPath.startsWith('/poll/') ||
+    normalizedPath.startsWith('/p/')
+  ) {
+    return 'explore-polls';
+  }
+  if (search) {
+    const params = new URLSearchParams(search);
+    const view = params.get('view');
+    const tab = params.get('tab');
+    const candidate = view ?? tab;
+    if (
+      candidate === 'my-polls' ||
+      candidate === 'create-poll' ||
+      candidate === 'analytics' ||
+      candidate === 'explore-polls'
+    ) {
+      return candidate;
+    }
+    if (candidate === 'explore') {
+      return 'explore-polls';
+    }
+  }
+  return 'dashboard';
+}
+
+export function resolvePublicPollSlugFromLocation(
+  pathname: string,
+  search: string,
+): string | null {
+  const normalizedPath = pathname.trim();
+  const pollMatch = /^\/(?:poll|p)\/([^/]+)\/?$/i.exec(normalizedPath);
+  if (pollMatch?.[1]) {
+    return decodeURIComponent(pollMatch[1]);
+  }
+  if (search) {
+    const params = new URLSearchParams(search);
+    const pollParam = params.get('poll');
+    if (pollParam) return pollParam;
+  }
+  return null;
 }
 
 export function extractTargetIdFromHref(href: string): string | null {
