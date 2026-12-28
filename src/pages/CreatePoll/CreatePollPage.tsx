@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { createInitialPollFormState } from '../../data/pollDefaults';
 import { buildCreatePollSubmission } from '../../services/pollService';
+import { settingsService } from '../../services/settingsService';
 import type {
   CreatePollFormState,
   CreatePollPayload,
@@ -34,10 +35,13 @@ export function CreatePollPage({
   onViewMyPolls,
   onNotifyFeedback,
 }: CreatePollPageProps) {
-  const nextOptionSeqRef = useRef(3);
+  const initialSavedDefaults = settingsService.loadSettings().pollDefaults;
+  const nextOptionSeqRef = useRef(
+    Math.max(3, Math.min(4, initialSavedDefaults.defaultMaxOptions) + 1),
+  );
 
   const [formState, setFormState] = useState<CreatePollFormState>(() =>
-    createInitialPollFormState(),
+    createInitialPollFormState(initialSavedDefaults),
   );
   const [errors, setErrors] = useState<CreatePollValidationErrors>({});
   const [submittedPayload, setSubmittedPayload] =
@@ -113,8 +117,10 @@ export function CreatePollPage({
   const handleResetAndCloseDialog = () => {
     setSubmittedPayload(null);
     if (submittedPayload?.status === 'Live') {
-      nextOptionSeqRef.current = 3;
-      setFormState(createInitialPollFormState());
+      const latestDefaults = settingsService.loadSettings().pollDefaults;
+      nextOptionSeqRef.current =
+        Math.max(3, Math.min(4, latestDefaults.defaultMaxOptions) + 1);
+      setFormState(createInitialPollFormState(latestDefaults));
     }
     setErrors({});
   };

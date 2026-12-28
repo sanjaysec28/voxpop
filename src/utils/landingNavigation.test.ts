@@ -33,26 +33,34 @@ test('resolveInitialAppRoute routes dashboard sub-routes and public poll slugs t
   assert.equal(resolveInitialAppRoute('/create-poll', ''), 'dashboard');
   assert.equal(resolveInitialAppRoute('/analytics', ''), 'dashboard');
   assert.equal(resolveInitialAppRoute('/explore-polls', ''), 'dashboard');
+  assert.equal(resolveInitialAppRoute('/profile', ''), 'dashboard');
+  assert.equal(resolveInitialAppRoute('/settings', ''), 'dashboard');
   assert.equal(resolveInitialAppRoute('/poll/which-tech-next-project', ''), 'dashboard');
   assert.equal(resolveInitialAppRoute('/', '?view=dashboard'), 'dashboard');
   assert.equal(resolveInitialAppRoute('/', '?view=my-polls'), 'dashboard');
   assert.equal(resolveInitialAppRoute('/', '?view=create-poll'), 'dashboard');
   assert.equal(resolveInitialAppRoute('/', '?view=analytics'), 'dashboard');
   assert.equal(resolveInitialAppRoute('/', '?view=explore-polls'), 'dashboard');
+  assert.equal(resolveInitialAppRoute('/', '?view=profile'), 'dashboard');
+  assert.equal(resolveInitialAppRoute('/', '?view=settings'), 'dashboard');
 });
 
-test('resolveDashboardInitialNav resolves my-polls, create-poll, analytics, and explore-polls', () => {
+test('resolveDashboardInitialNav resolves my-polls, create-poll, analytics, explore-polls, profile, and settings', () => {
   assert.equal(resolveDashboardInitialNav('/dashboard', ''), 'dashboard');
   assert.equal(resolveDashboardInitialNav('/my-polls', ''), 'my-polls');
   assert.equal(resolveDashboardInitialNav('/create-poll', ''), 'create-poll');
   assert.equal(resolveDashboardInitialNav('/analytics', ''), 'analytics');
   assert.equal(resolveDashboardInitialNav('/explore', ''), 'explore-polls');
   assert.equal(resolveDashboardInitialNav('/explore-polls', ''), 'explore-polls');
+  assert.equal(resolveDashboardInitialNav('/profile', ''), 'profile');
+  assert.equal(resolveDashboardInitialNav('/settings', ''), 'settings');
   assert.equal(resolveDashboardInitialNav('/poll/best-time-college-fest', ''), 'explore-polls');
   assert.equal(resolveDashboardInitialNav('/', '?view=my-polls'), 'my-polls');
   assert.equal(resolveDashboardInitialNav('/dashboard', '?tab=create-poll'), 'create-poll');
   assert.equal(resolveDashboardInitialNav('/', '?view=analytics'), 'analytics');
   assert.equal(resolveDashboardInitialNav('/', '?view=explore-polls'), 'explore-polls');
+  assert.equal(resolveDashboardInitialNav('/', '?view=profile'), 'profile');
+  assert.equal(resolveDashboardInitialNav('/', '?view=settings'), 'settings');
 });
 
 test('resolvePublicPollSlugFromLocation extracts slug from /poll/:slug or ?poll=', () => {

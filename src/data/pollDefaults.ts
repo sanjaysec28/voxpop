@@ -29,17 +29,34 @@ export const POLL_SHARE_AUDIENCE_OPTIONS: PollShareAudience[] = [
   'Logged-in users only',
 ];
 
-export function createInitialPollFormState(): CreatePollFormState {
+import type { PollDefaultSettingsData } from '../types/settings';
+import {
+  mapDefaultPrivacyToCreatePoll,
+  mapDefaultVisibilityToCreatePoll,
+} from '../utils/settingsHelpers';
+
+export function createInitialPollFormState(
+  pollDefaults?: PollDefaultSettingsData,
+): CreatePollFormState {
+  const initialOptionCount = pollDefaults
+    ? Math.max(2, Math.min(4, pollDefaults.defaultMaxOptions))
+    : 2;
+  const options = Array.from({ length: initialOptionCount }, (_, idx) => ({
+    id: `opt-${idx + 1}`,
+    text: '',
+  }));
+
   return {
     question: '',
-    options: [
-      { id: 'opt-1', text: '' },
-      { id: 'opt-2', text: '' },
-    ],
+    options,
     settings: {
-      duration: '24 Hours',
-      resultVisibility: 'Real-time (Live)',
-      shareAudience: 'Anyone with the link',
+      duration: pollDefaults?.defaultDuration ?? '24 Hours',
+      resultVisibility: pollDefaults
+        ? mapDefaultVisibilityToCreatePoll(pollDefaults.defaultResultVisibility)
+        : 'Real-time (Live)',
+      shareAudience: pollDefaults
+        ? mapDefaultPrivacyToCreatePoll(pollDefaults.defaultPrivacy)
+        : 'Anyone with the link',
     },
   };
 }

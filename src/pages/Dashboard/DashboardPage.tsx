@@ -1,11 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import {
-  ArrowLeft,
-  CheckCircle2,
-  Settings,
-  UserRound,
-  type LucideIcon,
-} from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { CheckCircle2 } from 'lucide-react';
 import { DashboardLayout } from '../../components/dashboard/DashboardLayout';
 import { WelcomeBanner } from '../../components/dashboard/WelcomeBanner';
 import { StatsGrid } from '../../components/dashboard/StatsGrid';
@@ -19,7 +13,9 @@ import { AnalyticsPage } from '../Analytics/AnalyticsPage';
 import { CreatePollPage } from '../CreatePoll/CreatePollPage';
 import { ExplorePollsPage } from '../ExplorePolls/ExplorePollsPage';
 import { MyPollsPage } from '../MyPolls/MyPollsPage';
+import { ProfilePage } from '../Profile/ProfilePage';
 import { PublicPollDetailPage } from '../PublicPoll/PublicPollDetailPage';
+import { SettingsPage } from '../Settings/SettingsPage';
 import {
   DASHBOARD_STATS,
   INITIAL_NOTIFICATIONS,
@@ -49,27 +45,6 @@ export interface DashboardPageProps {
   initialPublicPollSlug?: string | null;
   onNavChange?: (nav: DashboardNavId) => void;
 }
-
-const SUBVIEW_META: Record<
-  Exclude<
-    DashboardNavId,
-    'dashboard' | 'my-polls' | 'create-poll' | 'analytics' | 'explore-polls'
-  >,
-  { title: string; subtitle: string; icon: LucideIcon }
-> = {
-  profile: {
-    title: 'Creator Profile',
-    subtitle:
-      'Review your public VOXPOP creator identity, display details, and session preferences.',
-    icon: UserRound,
-  },
-  settings: {
-    title: 'Workspace Settings',
-    subtitle:
-      'Configure default poll privacy, live notification alerts, and sharing preferences.',
-    icon: Settings,
-  },
-};
 
 export function DashboardPage({
   onNavigateLanding,
@@ -120,6 +95,8 @@ export function DashboardPage({
     useState<DashboardNotification[]>(INITIAL_NOTIFICATIONS);
   const [feedbackMessage, setFeedbackMessage] = useState<string | null>(null);
 
+  const previousNavRef = useRef<DashboardNavId>('dashboard');
+
   useEffect(() => {
     setActiveNavState(initialNav);
   }, [initialNav]);
@@ -136,6 +113,9 @@ export function DashboardPage({
 
   const setActiveNav = useCallback(
     (nextNav: DashboardNavId) => {
+      if (nextNav !== activeNav && activeNav !== 'profile') {
+        previousNavRef.current = activeNav;
+      }
       if (nextNav !== 'create-poll') {
         setEditingPoll(null);
       }
@@ -148,7 +128,7 @@ export function DashboardPage({
       setActiveNavState(nextNav);
       onNavChange?.(nextNav);
     },
-    [onNavChange],
+    [activeNav, onNavChange],
   );
 
   useEffect(() => {
@@ -303,16 +283,6 @@ export function DashboardPage({
     [publicPolls, activePublicPollId],
   );
 
-  const subview =
-    activeNav !== 'dashboard' &&
-    activeNav !== 'my-polls' &&
-    activeNav !== 'create-poll' &&
-    activeNav !== 'analytics' &&
-    activeNav !== 'explore-polls'
-      ? SUBVIEW_META[activeNav]
-      : null;
-  const SubviewIcon = subview?.icon;
-
   return (
     <DashboardLayout
       activeNav={activeNav}
@@ -456,43 +426,22 @@ export function DashboardPage({
             onOpenPoll={handleOpenPublicPoll}
           />
         )
-      ) : subview && SubviewIcon ? (
-        <section className="rounded-[24px] border border-[#EDE3DC] bg-white p-8 sm:p-10 shadow-[0_14px_34px_-16px_rgba(23,23,23,0.08)]">
-          <div className="max-w-xl">
-            <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FFF0E7] text-[#F15A24]">
-              <SubviewIcon className="h-6 w-6" aria-hidden="true" />
-            </div>
-
-            <h1 className="mt-5 text-2xl sm:text-3xl font-extrabold tracking-[-0.025em] text-[#171717]">
-              {subview.title}
-            </h1>
-            <p className="mt-2 text-sm sm:text-base leading-relaxed text-[#5F5A56]">
-              {subview.subtitle}
-            </p>
-            <p className="mt-3 text-xs font-medium text-[#9CA3AF]">
-              This workspace connects to live Go + Gin polling endpoints in the next stage.
-            </p>
-
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => setActiveNav('dashboard')}
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#FF6A1A] to-[#F15A24] px-6 text-sm font-semibold text-white cursor-pointer shadow-[0_10px_22px_-6px_rgba(241,90,36,0.45)] transition-all hover:brightness-105"
-              >
-                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-                <span>Back to Dashboard</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={onNavigateLanding}
-                className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-[#EDE3DC] bg-[#FAF7F2] px-5 text-sm font-semibold text-[#171717] hover:bg-[#FFF0E7] hover:text-[#F15A24] transition-colors cursor-pointer"
-              >
-                Return to Landing Page
-              </button>
-            </div>
-          </div>
-        </section>
+      ) : activeNav === 'profile' ? (
+        <ProfilePage
+          onBack={() =>
+            setActiveNav(
+              previousNavRef.current !== 'profile'
+                ? previousNavRef.current
+                : 'dashboard',
+            )
+          }
+          onNotifyFeedback={setFeedbackMessage}
+        />
+      ) : activeNav === 'settings' ? (
+        <SettingsPage
+          onSignOut={onNavigateLanding}
+          onNotifyFeedback={setFeedbackMessage}
+        />
       ) : null}
     </DashboardLayout>
   );

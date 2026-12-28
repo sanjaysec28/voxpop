@@ -89,6 +89,8 @@ export default function App() {
       'create-poll': '/create-poll',
       analytics: '/analytics',
       'explore-polls': '/explore-polls',
+      profile: '/profile',
+      settings: '/settings',
     };
     const nextPath = routeMap[nav];
     if (nextPath && window.location.pathname !== nextPath) {

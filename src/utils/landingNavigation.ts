@@ -36,6 +36,10 @@ export function resolveInitialAppRoute(pathname: string, search: string): AppRou
     normalizedPath.startsWith('/explore/') ||
     normalizedPath === '/explore-polls' ||
     normalizedPath.startsWith('/explore-polls/') ||
+    normalizedPath === '/profile' ||
+    normalizedPath.startsWith('/profile/') ||
+    normalizedPath === '/settings' ||
+    normalizedPath.startsWith('/settings/') ||
     normalizedPath.startsWith('/poll/') ||
     normalizedPath.startsWith('/p/')
   ) {
@@ -49,7 +53,9 @@ export function resolveInitialAppRoute(pathname: string, search: string): AppRou
       view === 'my-polls' ||
       view === 'create-poll' ||
       view === 'analytics' ||
-      view === 'explore-polls'
+      view === 'explore-polls' ||
+      view === 'profile' ||
+      view === 'settings'
     ) {
       return 'dashboard';
     }
@@ -60,7 +66,14 @@ export function resolveInitialAppRoute(pathname: string, search: string): AppRou
 export function resolveDashboardInitialNav(
   pathname: string,
   search: string,
-): 'dashboard' | 'my-polls' | 'create-poll' | 'analytics' | 'explore-polls' {
+):
+  | 'dashboard'
+  | 'my-polls'
+  | 'create-poll'
+  | 'analytics'
+  | 'explore-polls'
+  | 'profile'
+  | 'settings' {
   const normalizedPath = pathname.trim().toLowerCase();
   if (normalizedPath === '/my-polls' || normalizedPath.startsWith('/my-polls/')) {
     return 'my-polls';
@@ -87,6 +100,12 @@ export function resolveDashboardInitialNav(
   ) {
     return 'explore-polls';
   }
+  if (normalizedPath === '/profile' || normalizedPath.startsWith('/profile/')) {
+    return 'profile';
+  }
+  if (normalizedPath === '/settings' || normalizedPath.startsWith('/settings/')) {
+    return 'settings';
+  }
   if (search) {
     const params = new URLSearchParams(search);
     const view = params.get('view');
@@ -96,7 +115,9 @@ export function resolveDashboardInitialNav(
       candidate === 'my-polls' ||
       candidate === 'create-poll' ||
       candidate === 'analytics' ||
-      candidate === 'explore-polls'
+      candidate === 'explore-polls' ||
+      candidate === 'profile' ||
+      candidate === 'settings'
     ) {
       return candidate;
     }
